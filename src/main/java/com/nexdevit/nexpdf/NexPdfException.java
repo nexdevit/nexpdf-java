@@ -1,4 +1,4 @@
-package com.nexpdf;
+package com.nexdevit.nexpdf;
 
 /** A NexPDF call failed; the message is the engine's last error (for example a missing license module). */
 public class NexPdfException extends RuntimeException {

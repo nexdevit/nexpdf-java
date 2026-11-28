@@ -1,4 +1,4 @@
-package com.nexpdf;
+package com.nexdevit.nexpdf;
 
 import static org.junit.jupiter.api.Assertions.*;
 

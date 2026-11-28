@@ -3,7 +3,7 @@ plugins {
     `maven-publish`
 }
 
-group = "com.nexpdf"
+group = "com.nexdevit"
 version = "0.1.0"
 
 java {

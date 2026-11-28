@@ -1,4 +1,4 @@
-package com.nexpdf;
+package com.nexdevit.nexpdf;
 
 /**
  * Library-wide functions: licensing, version, and every C function that does not take a document

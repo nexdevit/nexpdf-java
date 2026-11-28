@@ -1,9 +1,10 @@
-# NexPDF for Java (`com.nexpdf:nexpdf`)
+# NexPDF for Java (`com.nexdevit:nexpdf`)
 
 > This repository holds the open-source (MIT) bindings of **NexPDF**, a commercial PDF SDK.
 > The NexPDF engine it calls is proprietary and distributed separately as binaries; viewing works
-> without a key, and every other feature needs a NexPDF license key. Synced from the NexPDF source
-> tree at commit `f43c339`.
+> without a key, and every other feature needs a NexPDF license key. The engine for each release is
+> attached to this repository's [Releases](../../releases). Synced from the NexPDF source tree at
+> commit `1fafee2`.
 
 
 The NexPDF engine for Java 17+ through JNA. All 121 functions of the C ABI
@@ -27,17 +28,17 @@ file path), `jna.library.path`, the system path, or inside the jar: put the libr
 
 ```bash
 cd sdks/java && gradle build          # jar, sources and javadoc jars; runs the tests
-gradle publishToMavenLocal            # com.nexpdf:nexpdf:0.1.0 in ~/.m2
+gradle publishToMavenLocal            # com.nexdevit:nexpdf:0.1.0 in ~/.m2
 ```
 
 ```kotlin
-dependencies { implementation("com.nexpdf:nexpdf:0.1.0") }   // brings net.java.dev.jna:jna
+dependencies { implementation("com.nexdevit:nexpdf:0.1.0") }   // brings net.java.dev.jna:jna
 ```
 
 ## Quick start
 
 ```java
-import com.nexpdf.*;
+import com.nexdevit.nexpdf.*;
 import java.nio.file.*;
 
 NexPdf.activateLicense(Files.readString(Path.of("license.xml")), "server", "com.acme.app");

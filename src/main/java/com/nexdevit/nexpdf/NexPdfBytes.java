@@ -1,4 +1,4 @@
-package com.nexpdf;
+package com.nexdevit.nexpdf;
 
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
