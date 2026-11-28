@@ -60,8 +60,24 @@ class NexPdfTest {
             try (NexPdfDocument html = NexPdfDocument.fromHtml("<h1>Olá</h1>")) {
                 assertEquals(1, html.pageCount());
             }
+            try (NexPdfDocument book = NexPdfDocument.open(fixture.resolveSibling("book.epub"))) {
+                assertTrue(book.pageCount() >= 1);
+            }
+            try (NexPdfDocument comic = NexPdfDocument.open(fixture.resolveSibling("comic.cbz"))) {
+                assertEquals(2, comic.pageCount());
+            }
         }
         assertThrows(IllegalStateException.class, doc::pageCount);
+    }
+
+    @Test
+    void zipRouting() throws Exception {
+        Path dir = Path.of(System.getenv("NEXPDF_FIXTURE")).getParent();
+        assertTrue(ZipKind.isEbook(Files.readAllBytes(dir.resolve("book.epub"))));
+        assertTrue(ZipKind.isEbook(Files.readAllBytes(dir.resolve("comic.cbz"))));
+        assertFalse(ZipKind.isEbook(Files.readAllBytes(dir.resolve("office.docx"))));
+        assertTrue(ZipKind.isZip(Files.readAllBytes(dir.resolve("office.docx"))));
+        assertFalse(ZipKind.isEbook(Files.readAllBytes(dir.resolve("sample.pdf"))));
     }
 
     private static String env(String name, String fallback) {

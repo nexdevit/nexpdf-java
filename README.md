@@ -4,7 +4,7 @@
 > The NexPDF engine it calls is proprietary and distributed separately as binaries; viewing works
 > without a key, and every other feature needs a NexPDF license key. The engine for each release is
 > attached to this repository's [Releases](../../releases). Synced from the NexPDF source tree at
-> commit `6b89202`.
+> commit `9ac53e8`.
 
 
 The NexPDF engine for Java 17+ through JNA. All 121 functions of the C ABI
@@ -28,11 +28,11 @@ file path), `jna.library.path`, the system path, or inside the jar: put the libr
 
 ```bash
 cd sdks/java && gradle build          # jar, sources and javadoc jars; runs the tests
-gradle publishToMavenLocal            # com.nexdevit:nexpdf:1.0.0 in ~/.m2
+gradle publishToMavenLocal            # com.nexdevit:nexpdf:1.0.1 in ~/.m2
 ```
 
 ```kotlin
-dependencies { implementation("com.nexdevit:nexpdf:1.0.0") }   // brings net.java.dev.jna:jna
+dependencies { implementation("com.nexdevit:nexpdf:1.0.1") }   // brings net.java.dev.jna:jna
 ```
 
 ## Quick start

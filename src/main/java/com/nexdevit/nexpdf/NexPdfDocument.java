@@ -45,9 +45,13 @@ public final class NexPdfDocument extends GeneratedDocument implements AutoClose
         return p;
     }
 
-    /** Opens a PDF (or a JPEG/PNG/TIFF picture) from bytes; Word, Excel and PowerPoint files are converted. */
+    /**
+     * Opens a PDF (or a JPEG/PNG/TIFF picture) from bytes; Word, Excel and PowerPoint files, EPUB /
+     * FictionBook / XPS books and CBZ comics are converted.
+     */
     public static NexPdfDocument openBytes(byte[] data) {
-        if (data.length >= 4 && data[0] == 'P' && data[1] == 'K' && data[2] == 3 && data[3] == 4) return openOffice(data);
+        if (ZipKind.isEbook(data)) return openEbook(data);
+        if (ZipKind.isZip(data)) return openOffice(data);
         Internal.clear();
         return Internal.adopt(NativeLib.INSTANCE.nexpdf_open_bytes(data, data.length));
     }
