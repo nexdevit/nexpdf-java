@@ -4,10 +4,13 @@ package com.nexdevit.nexpdf;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
+import java.util.Map;
 
 /** The C ABI as a JNA interface. Use {@link NexPdfDocument} and {@link NexPdf} instead. */
 public interface NativeLib extends Library {
-    NativeLib INSTANCE = Native.load(Internal.libraryName(), NativeLib.class);
+    // Strings cross the ABI as UTF-8 whatever the platform charset (Windows cp1252, LANG=C).
+    NativeLib INSTANCE = Native.load(Internal.libraryName(), NativeLib.class,
+            Map.of(Library.OPTION_STRING_ENCODING, "UTF-8"));
 
     String nexpdf_version();
     int nexpdf_license_activate(String keyOrXml, String platform, String appId);
@@ -80,6 +83,8 @@ public interface NativeLib extends Library {
     int nexpdf_import_xfdf(Pointer doc, String xfdf);
     int nexpdf_flatten_annotations(Pointer doc, int pageIndex);
     int nexpdf_set_annotation_contents(Pointer doc, int num, short generation, String contents);
+    int nexpdf_set_annotation_flags(Pointer doc, int num, short generation, String flagsJson);
+    int nexpdf_set_annotation_style(Pointer doc, int num, short generation, String styleJson);
     Pointer nexpdf_form_fields_json(Pointer doc);
     int nexpdf_fill_form_field(Pointer doc, String name, String value);
     int nexpdf_flatten_forms(Pointer doc);
@@ -113,6 +118,7 @@ public interface NativeLib extends Library {
     NexPdfBytes.ByValue nexpdf_add_ltv(byte[] data, long dataLen);
     NexPdfBytes.ByValue nexpdf_prepare_external_signature(Pointer doc, byte[] cert, long certLen, String optionsJson);
     NexPdfBytes.ByValue nexpdf_external_signature_data(byte[] prepared, long preparedLen, byte[] cert, long certLen);
+    NexPdfBytes.ByValue nexpdf_external_signature_data_with_options(byte[] prepared, long preparedLen, byte[] cert, long certLen, String optionsJson);
     NexPdfBytes.ByValue nexpdf_complete_external_signature(byte[] prepared, long preparedLen, byte[] cert, long certLen, byte[] signature, long signatureLen, int algorithm, String optionsJson);
     Pointer nexpdf_verify_signatures_with_roots_json(byte[] data, long dataLen, String rootsPem);
     Pointer nexpdf_compare_json(Pointer a, Pointer b, double dpi);
@@ -136,4 +142,65 @@ public interface NativeLib extends Library {
     int nexpdf_replace_image(Pointer doc, long page, String id, byte[] rgb, long rgbLen, int width, int height);
     int nexpdf_remove_attachment(Pointer doc, String name);
     int nexpdf_add_file_attachment_annot(Pointer doc, long pageIndex, double x, double y, String name, byte[] data, long dataLen, String mime, String description);
+    Pointer nexpdf_template_docx_to_pdf(byte[] templateBytes, long templateBytesLen, String dataJson, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_template_docx_fill(byte[] templateBytes, long templateBytesLen, String dataJson);
+    Pointer nexpdf_template_html_to_pdf(String htmlUtf8, String dataJson, String optionsJson);
+    int nexpdf_template_fill_pdf(Pointer doc, String dataJson, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_add_document_timestamp(Pointer doc, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_add_document_timestamp_bytes(byte[] data, long dataLen, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_prepare_document_timestamp(Pointer doc, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_document_timestamp_request(byte[] prepared, long preparedLen, String hash);
+    NexPdfBytes.ByValue nexpdf_complete_document_timestamp(byte[] prepared, long preparedLen, byte[] token, long tokenLen);
+    int nexpdf_reply_to_annotation(Pointer doc, long pageIndex, int num, short generation, String author, String text);
+    Pointer nexpdf_annotation_replies_json(Pointer doc, long pageIndex, int num, short generation);
+    int nexpdf_set_annotation_state(Pointer doc, long pageIndex, int num, short generation, String author, String state);
+    Pointer nexpdf_extract_tables_json(Pointer doc, int pageIndex, String optionsJson);
+    Pointer nexpdf_extract_key_values_json(Pointer doc, String optionsJson);
+    Pointer nexpdf_extraction_prompt_json(Pointer doc, String schemaJson, String optionsJson);
+    Pointer nexpdf_extraction_validate_json(Pointer doc, String schemaJson, String answerJson);
+    Pointer nexpdf_classify_document_json(Pointer doc, String labelsJson);
+    Pointer nexpdf_xfa_info_json(Pointer doc);
+    Pointer nexpdf_xfa_export_data(Pointer doc, String format);
+    int nexpdf_xfa_import_data(Pointer doc, String data, String format);
+    int nexpdf_xfa_to_acroform(Pointer doc);
+    int nexpdf_xfa_flatten(Pointer doc);
+    int nexpdf_xfa_remove(Pointer doc);
+    Pointer nexpdf_xfa_to_acroform_json(Pointer doc, String optionsJson);
+    Pointer nexpdf_xfa_run_scripts_json(Pointer doc);
+    int nexpdf_register_fallback_font(byte[] data, long dataLen);
+    Pointer nexpdf_compare_text_json(Pointer a, Pointer b, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_compare_annotate(Pointer a, Pointer b, String optionsJson);
+    Pointer nexpdf_read_barcodes_json(Pointer doc, int pageIndex, String optionsJson);
+    Pointer nexpdf_read_barcodes_image_json(byte[] data, long dataLen, String optionsJson);
+    int nexpdf_add_barcode(Pointer doc, long pageIndex, double llx, double lly, double urx, double ury, String format, String text);
+    int nexpdf_ocr_load_model(String optionsJson, byte[] model, long modelLen, String dictionary);
+    Pointer nexpdf_ocr_models_json();
+    int nexpdf_ocr_unload_models(String languages);
+    Pointer nexpdf_sync_export_json(Pointer doc, long sinceVersion);
+    Pointer nexpdf_sync_export_local_json(Pointer doc, long sinceVersion);
+    Pointer nexpdf_sync_apply_json(Pointer doc, String changesJson);
+    Pointer nexpdf_sync_snapshot_json(Pointer doc);
+    int nexpdf_sync_set_client_id(Pointer doc, String clientId);
+    Pointer nexpdf_validate_pdfa_json(Pointer doc, String level);
+    Pointer nexpdf_validate_pdfua_json(Pointer doc);
+    int nexpdf_convert_pdfa_level(Pointer doc, String level);
+    NexPdfBytes.ByValue nexpdf_signature_timestamp_request(byte[] data, long dataLen, String hash);
+    NexPdfBytes.ByValue nexpdf_add_signature_timestamp(byte[] data, long dataLen, byte[] token, long tokenLen);
+    Pointer nexpdf_ltv_requests_json(byte[] data, long dataLen, String responsesJson);
+    NexPdfBytes.ByValue nexpdf_add_ltv_with_responses(byte[] data, long dataLen, String responsesJson);
+    Pointer nexpdf_page_words_json(Pointer doc, long pageIndex, String optionsJson);
+    int nexpdf_add_barcode_ex(Pointer doc, long pageIndex, double llx, double lly, double urx, double ury, String format, String text, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_template_docx_fill_with(byte[] templateBytes, long templateBytesLen, String dataJson, String optionsJson);
+    Pointer nexpdf_validate_lta_json(byte[] data, long dataLen, String trustRootsPem);
+    Pointer nexpdf_convert_pdfa_json(Pointer doc, String level, double flattenDpi, int substituteFonts);
+    Pointer nexpdf_convert_pdfua_json(Pointer doc, int part, String lang);
+    Pointer nexpdf_validate_pdfua_part_json(Pointer doc, int part);
+    Pointer nexpdf_register_substitute_font(byte[] data, long dataLen);
+    Pointer nexpdf_open_xlsx_with_clock(byte[] data, long dataLen, double clockUnixSeconds);
+    Pointer nexpdf_open_docx_with_options_json(byte[] data, long dataLen, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_xlsx_edit(byte[] data, long dataLen, String editsJson);
+    Pointer nexpdf_xlsx_cells_json(byte[] data, long dataLen, String optionsJson);
+    NexPdfBytes.ByValue nexpdf_docx_edit(byte[] data, long dataLen, String opsJson);
+    Pointer nexpdf_docx_paragraphs_json(byte[] data, long dataLen);
+    int nexpdf_set_signature_appearance(Pointer doc, String name, byte[] rgba, long rgbaLen, int width, int height);
 }

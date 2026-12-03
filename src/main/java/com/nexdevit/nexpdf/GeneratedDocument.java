@@ -2,17 +2,24 @@
 package com.nexdevit.nexpdf;
 
 import com.sun.jna.Pointer;
+import java.lang.ref.Reference;
 
 /** Every C function that takes a document, as a method of {@link NexPdfDocument}. */
 abstract class GeneratedDocument {
     abstract Pointer ptr();
 
     /**
-     * `nexpdf_save_bytes`
+     * A document opened from a signed PDF keeps its signatures valid: unchanged, the original bytes
+     * come back; with changes they are appended as an incremental update. Changing the password of
+     * a signed document, or nexpdf_save_linearized, rewrites the file and breaks its signatures.
      */
     public byte[] saveBytes() {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_save_bytes(ptr()));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_save_bytes(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -20,7 +27,11 @@ abstract class GeneratedDocument {
      */
     public byte[] saveLinearized() {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_save_linearized(ptr()));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_save_linearized(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -28,7 +39,11 @@ abstract class GeneratedDocument {
      */
     public int pageCount() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_page_count(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_page_count(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -36,7 +51,11 @@ abstract class GeneratedDocument {
      */
     public String extractPageText(long pageIndex) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_extract_page_text(ptr(), pageIndex));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_extract_page_text(ptr(), pageIndex));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -44,7 +63,11 @@ abstract class GeneratedDocument {
      */
     public String extractMarkdown() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_extract_markdown(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_extract_markdown(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -52,7 +75,11 @@ abstract class GeneratedDocument {
      */
     public String toHtml() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_html(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_html(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -60,7 +87,11 @@ abstract class GeneratedDocument {
      */
     public String toJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -68,7 +99,11 @@ abstract class GeneratedDocument {
      */
     public String toXml() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_xml(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_xml(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -76,7 +111,11 @@ abstract class GeneratedDocument {
      */
     public String toCsv() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_csv(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_csv(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -84,7 +123,11 @@ abstract class GeneratedDocument {
      */
     public String toRtf() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_rtf(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_rtf(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -92,7 +135,11 @@ abstract class GeneratedDocument {
      */
     public byte[] toDocx() {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_to_docx(ptr()));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_to_docx(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -100,7 +147,11 @@ abstract class GeneratedDocument {
      */
     public byte[] toXlsx() {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_to_xlsx(ptr()));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_to_xlsx(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -108,7 +159,11 @@ abstract class GeneratedDocument {
      */
     public byte[] toPptx() {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_to_pptx(ptr()));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_to_pptx(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -117,17 +172,33 @@ abstract class GeneratedDocument {
      */
     public int insertImagePages(long index, byte[] data) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_insert_image_pages(ptr(), index, data, data.length));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_insert_image_pages(ptr(), index, data, data.length));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
      * OCR: recognise scanned pages and add a searchable text layer. options_json may be NULL:
-     * {"engine":"auto|builtin|tesseract","languages":"por+eng","dpi":300,"pages":[0],"force":false}
-     * Returns a JSON report (free with nexpdf_free_string) or NULL.
+     * {"engine":"auto|builtin|tesseract|neural","languages":"por+eng","dpi":300,"pages":[0],"force":false}
+     * "languages" (codes joined by "+", "," or spaces): Tesseract codes, or the codes neural models
+     * were loaded for (when empty or missing, these two use "por+eng+spa"). The built-in engine supports eng, por, spa, fra,
+     * deu, ita, nld and cat (aliases en, pt, es, fr/fre, de/ger, it, nl/dut, ca; "" = all of them):
+     * it reads only the letters of the listed languages (ß, é, ñ, ã, ...) and corrects doubtful
+     * words with their lexicons. Codes it does not support are listed in "warnings"; when it
+     * supports none of them the call fails (NULL, see nexpdf_last_error).
+     * Returns a JSON report {"engine","pages","skipped","words","confidence","text":[...],
+     * "languages":[...],"warnings":[...]} ("languages": those the built-in engine read) to free
+     * with nexpdf_free_string, or NULL.
      */
     public String ocr(String optionsJson) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_ocr(ptr(), optionsJson));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_ocr(ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -136,7 +207,11 @@ abstract class GeneratedDocument {
      */
     public String toReflowHtml(String optionsJson) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_reflow_html(ptr(), optionsJson));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_to_reflow_html(ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -146,7 +221,11 @@ abstract class GeneratedDocument {
      */
     public int setPageBackground(String optionsJson, byte[] rgb, int width, int height) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_set_page_background(ptr(), optionsJson, rgb, rgb.length, width, height));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_page_background(ptr(), optionsJson, rgb, rgb.length, width, height));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -154,7 +233,11 @@ abstract class GeneratedDocument {
      */
     public int removePageBackground(String pagesJson) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_page_background(ptr(), pagesJson));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_page_background(ptr(), pagesJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -162,7 +245,11 @@ abstract class GeneratedDocument {
      */
     public int addImageStamp(long page, double llx, double lly, double urx, double ury, byte[] rgba, int width, int height, double opacity) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_image_stamp(ptr(), page, llx, lly, urx, ury, rgba, rgba.length, width, height, opacity));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_image_stamp(ptr(), page, llx, lly, urx, ury, rgba, rgba.length, width, height, opacity));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -171,7 +258,11 @@ abstract class GeneratedDocument {
      */
     public String addMeasurement(long page, String json) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_add_measurement(ptr(), page, json));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_add_measurement(ptr(), page, json));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -179,7 +270,11 @@ abstract class GeneratedDocument {
      */
     public String measurementsJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_measurements_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_measurements_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -187,15 +282,24 @@ abstract class GeneratedDocument {
      */
     public int addWatermark(String text) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_watermark(ptr(), text));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_watermark(ptr(), text));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
-     * `nexpdf_encrypt_aes256`
+     * AES-256. user_pw "" or NULL with an owner password: opens without a password, content
+     * encrypted, permissions (print and fill forms) enforced. Empty owner_pw = user_pw; both empty fails.
      */
     public int encryptAes256(String userPw, String ownerPw) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_encrypt_aes256(ptr(), userPw, ownerPw));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_encrypt_aes256(ptr(), userPw, ownerPw));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -203,7 +307,11 @@ abstract class GeneratedDocument {
      */
     public int convertPdfa() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_convert_pdfa(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_convert_pdfa(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -211,7 +319,11 @@ abstract class GeneratedDocument {
      */
     public int convertPdfx() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_convert_pdfx(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_convert_pdfx(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -219,7 +331,11 @@ abstract class GeneratedDocument {
      */
     public int reversePages() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_reverse_pages(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_reverse_pages(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -227,7 +343,11 @@ abstract class GeneratedDocument {
      */
     public int rotatePage(long pageIndex, int degrees) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_rotate_page(ptr(), pageIndex, degrees));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_rotate_page(ptr(), pageIndex, degrees));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -235,7 +355,11 @@ abstract class GeneratedDocument {
      */
     public int deletePage(long pageIndex) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_delete_page(ptr(), pageIndex));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_delete_page(ptr(), pageIndex));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -243,7 +367,11 @@ abstract class GeneratedDocument {
      */
     public int addBlankPage() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_blank_page(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_blank_page(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -251,7 +379,11 @@ abstract class GeneratedDocument {
      */
     public int setOverprint(int mode) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_set_overprint(ptr(), mode));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_overprint(ptr(), mode));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -259,7 +391,11 @@ abstract class GeneratedDocument {
      */
     public byte[] renderPagePng(long pageIndex, double dpi) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_render_page_png(ptr(), pageIndex, dpi));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_render_page_png(ptr(), pageIndex, dpi));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -267,7 +403,11 @@ abstract class GeneratedDocument {
      */
     public byte[] renderThumbPng(long pageIndex, int maxDim) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_render_thumb_png(ptr(), pageIndex, maxDim));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_render_thumb_png(ptr(), pageIndex, maxDim));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -275,7 +415,11 @@ abstract class GeneratedDocument {
      */
     public double pageWidth(long pageIndex) {
         Internal.clear();
-        return NativeLib.INSTANCE.nexpdf_page_width(ptr(), pageIndex);
+        try {
+            return NativeLib.INSTANCE.nexpdf_page_width(ptr(), pageIndex);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -283,7 +427,11 @@ abstract class GeneratedDocument {
      */
     public double pageHeight(long pageIndex) {
         Internal.clear();
-        return NativeLib.INSTANCE.nexpdf_page_height(ptr(), pageIndex);
+        try {
+            return NativeLib.INSTANCE.nexpdf_page_height(ptr(), pageIndex);
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -292,7 +440,11 @@ abstract class GeneratedDocument {
      */
     public String pageViewJson(long pageIndex) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_view_json(ptr(), pageIndex));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_view_json(ptr(), pageIndex));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -300,7 +452,11 @@ abstract class GeneratedDocument {
      */
     public int addAnnotation(long pageIndex, String kind, String colorHex, double opacity, String contents, double llx, double lly, double urx, double ury) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_annotation(ptr(), pageIndex, kind, colorHex, opacity, contents, llx, lly, urx, ury));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_annotation(ptr(), pageIndex, kind, colorHex, opacity, contents, llx, lly, urx, ury));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -308,7 +464,11 @@ abstract class GeneratedDocument {
      */
     public int addInk(long pageIndex, String colorHex, double strokeWidth, double opacity, String coords) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_ink(ptr(), pageIndex, colorHex, strokeWidth, opacity, coords));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_ink(ptr(), pageIndex, colorHex, strokeWidth, opacity, coords));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -316,15 +476,26 @@ abstract class GeneratedDocument {
      */
     public int addLine(long pageIndex, String kind, String colorHex, double opacity, double strokeWidth, double x1, double y1, double x2, double y2) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_line(ptr(), pageIndex, kind, colorHex, opacity, strokeWidth, x1, y1, x2, y2));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_line(ptr(), pageIndex, kind, colorHex, opacity, strokeWidth, x1, y1, x2, y2));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
-     * `nexpdf_annotations_json`
+     * Annotations of a page (form widgets, links and popups excluded): [{"num","gen","kind","color",
+     * "contents","llx","lly","urx","ury","author","subject","created","modified" (ISO 8601 or null),
+     * "opacity","border_width","flags":["print","readonly",...],"flags_value"}]. File attachments
+     * ("kind":"FileAttachment") add "file_name".
      */
     public String annotationsJson(long pageIndex) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_annotations_json(ptr(), pageIndex));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_annotations_json(ptr(), pageIndex));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -332,7 +503,11 @@ abstract class GeneratedDocument {
      */
     public int removeAnnotation(long pageIndex, int num, short generation) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_annotation(ptr(), pageIndex, num, generation));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_annotation(ptr(), pageIndex, num, generation));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -340,7 +515,11 @@ abstract class GeneratedDocument {
      */
     public int moveAnnotation(int num, short generation, double dx, double dy) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_move_annotation(ptr(), num, generation, dx, dy));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_move_annotation(ptr(), num, generation, dx, dy));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -348,7 +527,11 @@ abstract class GeneratedDocument {
      */
     public String searchJson(String query) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_search_json(ptr(), query));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_search_json(ptr(), query));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -356,7 +539,11 @@ abstract class GeneratedDocument {
      */
     public String pageBlocksJson(long pageIndex) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_blocks_json(ptr(), pageIndex));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_blocks_json(ptr(), pageIndex));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -364,15 +551,25 @@ abstract class GeneratedDocument {
      */
     public int editTextBlock(long pageIndex, String text, String colorHex, double fontSize, int bold, int italic, int replaceExisting, double llx, double lly, double urx, double ury) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_edit_text_block(ptr(), pageIndex, text, colorHex, fontSize, bold, italic, replaceExisting, llx, lly, urx, ury));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_edit_text_block(ptr(), pageIndex, text, colorHex, fontSize, bold, italic, replaceExisting, llx, lly, urx, ury));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
-     * `nexpdf_add_form_field`
+     * kind: text, checkbox, radio, combobox, listbox, button, signature or barcode. Check boxes and
+     * radio buttons start unchecked (/AS /Off; /Yes is the ticked state). 1 on success, 0 on error
+     * (unknown kind, duplicate name, bad page).
      */
     public int addFormField(long pageIndex, String kind, String name, double llx, double lly, double urx, double ury) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_form_field(ptr(), pageIndex, kind, name, llx, lly, urx, ury));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_form_field(ptr(), pageIndex, kind, name, llx, lly, urx, ury));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -380,7 +577,11 @@ abstract class GeneratedDocument {
      */
     public int applyRedaction(long pageIndex, double llx, double lly, double urx, double ury, int fillWhite) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_apply_redaction(ptr(), pageIndex, llx, lly, urx, ury, fillWhite));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_apply_redaction(ptr(), pageIndex, llx, lly, urx, ury, fillWhite));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -390,7 +591,11 @@ abstract class GeneratedDocument {
      */
     public int redactMatches(String query, int mode, int fillWhite) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_redact_matches(ptr(), query, mode, fillWhite));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_redact_matches(ptr(), query, mode, fillWhite));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -400,7 +605,11 @@ abstract class GeneratedDocument {
      */
     public String autoTag(String lang, int force) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_auto_tag(ptr(), lang, force));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_auto_tag(ptr(), lang, force));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -411,7 +620,11 @@ abstract class GeneratedDocument {
      */
     public String askDocument(String question, int k, int maxChars) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_ask_document(ptr(), question, k, maxChars));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_ask_document(ptr(), question, k, maxChars));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -419,7 +632,11 @@ abstract class GeneratedDocument {
      */
     public int duplicatePage(long pageIndex) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_duplicate_page(ptr(), pageIndex));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_duplicate_page(ptr(), pageIndex));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -427,7 +644,11 @@ abstract class GeneratedDocument {
      */
     public String exportXfdf() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_export_xfdf(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_export_xfdf(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -435,7 +656,11 @@ abstract class GeneratedDocument {
      */
     public int importXfdf(String xfdf) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_import_xfdf(ptr(), xfdf));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_import_xfdf(ptr(), xfdf));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -443,7 +668,11 @@ abstract class GeneratedDocument {
      */
     public int flattenAnnotations(int pageIndex) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_flatten_annotations(ptr(), pageIndex));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_flatten_annotations(ptr(), pageIndex));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -451,15 +680,57 @@ abstract class GeneratedDocument {
      */
     public int setAnnotationContents(int num, short generation, String contents) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_set_annotation_contents(ptr(), num, generation, contents));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_annotation_contents(ptr(), num, generation, contents));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
-     * Forms (module: forms)
+     * Annotation flags (/F). flags_json: {"readonly":true,"print":false} changes only the flags it
+     * names; ["print","locked"] sets exactly these; a number is the bitmask. Names: invisible, hidden,
+     * print, nozoom, norotate, noview, readonly, locked, togglenoview, lockedcontents. XFDF import and
+     * export keep them (flags="print,readonly"). 1 on success.
+     */
+    public int setAnnotationFlags(int num, short generation, String flagsJson) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_annotation_flags(ptr(), num, generation, flagsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Colour, opacity and border width, then a new appearance: {"color":"#RRGGBB","opacity":0.5,
+     * "border_width":2}, every key optional (a missing key keeps the current value). 1 on success.
+     */
+    public int setAnnotationStyle(int num, short generation, String styleJson) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_annotation_style(ptr(), num, generation, styleJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * [{"name","kind","value","llx","lly","urx","ury","page","widgets":[{"num","gen","page","llx",...,
+     * "on_state"}],"read_only","required"}]; page is the first widget's 0-based page or null, on_state
+     * the export value of a check box / radio widget. Choice fields add "combo","editable",
+     * "multi_select","options":[{"value","text"}] (export value, displayed text). Every field adds
+     * "align" (left, center, right) and, from its /DA, "font_size" (null = auto) and "text_color"
+     * ("#rrggbb"); text fields add "multiline","password","comb","scroll" and "max_len"; signature
+     * fields add "signed" (digitally) and "has_appearance".
      */
     public String formFieldsJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_form_fields_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_form_fields_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -467,7 +738,11 @@ abstract class GeneratedDocument {
      */
     public int fillFormField(String name, String value) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_fill_form_field(ptr(), name, value));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_fill_form_field(ptr(), name, value));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -475,7 +750,11 @@ abstract class GeneratedDocument {
      */
     public int flattenForms() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_flatten_forms(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_flatten_forms(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -483,15 +762,24 @@ abstract class GeneratedDocument {
      */
     public String exportFormJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_export_form_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_export_form_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
-     * `nexpdf_import_form_json`
+     * {"name":"text","check":true,"list":["a","b"]}; returns the fields set, -1 on malformed JSON or
+     * when no named field exists.
      */
     public int importFormJson(String json) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_import_form_json(ptr(), json));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_import_form_json(ptr(), json));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -500,7 +788,11 @@ abstract class GeneratedDocument {
      */
     public int recalculateForms() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_recalculate_forms(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_recalculate_forms(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -508,7 +800,11 @@ abstract class GeneratedDocument {
      */
     public byte[] exportFormFdf(String pdfName) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_export_form_fdf(ptr(), pdfName));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_export_form_fdf(ptr(), pdfName));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -516,7 +812,11 @@ abstract class GeneratedDocument {
      */
     public int importFormFdf(byte[] data) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_import_form_fdf(ptr(), data, data.length));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_import_form_fdf(ptr(), data, data.length));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -524,7 +824,11 @@ abstract class GeneratedDocument {
      */
     public String exportFormXfdf(String pdfName) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_export_form_xfdf(ptr(), pdfName));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_export_form_xfdf(ptr(), pdfName));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -532,7 +836,11 @@ abstract class GeneratedDocument {
      */
     public int importFormXfdf(String xfdf) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_import_form_xfdf(ptr(), xfdf));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_import_form_xfdf(ptr(), xfdf));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -540,7 +848,12 @@ abstract class GeneratedDocument {
      */
     public int appendDocument(NexPdfDocument other) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_append_document(ptr(), other.ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_append_document(ptr(), other.ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+            Reference.reachabilityFence(other);
+        }
     }
 
     /**
@@ -548,7 +861,11 @@ abstract class GeneratedDocument {
      */
     public NexPdfDocument extractPages(int[] indices) {
         Internal.clear();
-        return Internal.adopt(NativeLib.INSTANCE.nexpdf_extract_pages(ptr(), indices, indices.length));
+        try {
+            return Internal.adopt(NativeLib.INSTANCE.nexpdf_extract_pages(ptr(), indices, indices.length));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -556,7 +873,11 @@ abstract class GeneratedDocument {
      */
     public int movePage(long from, long to) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_move_page(ptr(), from, to));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_move_page(ptr(), from, to));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -564,7 +885,11 @@ abstract class GeneratedDocument {
      */
     public int cropPage(long pageIndex, double llx, double lly, double urx, double ury) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_crop_page(ptr(), pageIndex, llx, lly, urx, ury));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_crop_page(ptr(), pageIndex, llx, lly, urx, ury));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -575,7 +900,11 @@ abstract class GeneratedDocument {
      */
     public String pageLabelsJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_labels_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_labels_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -583,7 +912,11 @@ abstract class GeneratedDocument {
      */
     public int setPageLabelsJson(String json) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_set_page_labels_json(ptr(), json));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_page_labels_json(ptr(), json));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -591,7 +924,11 @@ abstract class GeneratedDocument {
      */
     public String outlinesJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_outlines_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_outlines_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -599,7 +936,11 @@ abstract class GeneratedDocument {
      */
     public int setOutlinesJson(String json) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_set_outlines_json(ptr(), json));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_outlines_json(ptr(), json));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -607,7 +948,11 @@ abstract class GeneratedDocument {
      */
     public String layersJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_layers_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_layers_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -615,7 +960,11 @@ abstract class GeneratedDocument {
      */
     public int setLayerVisible(int num, short generation, int visible) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_set_layer_visible(ptr(), num, generation, visible));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_layer_visible(ptr(), num, generation, visible));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -623,7 +972,11 @@ abstract class GeneratedDocument {
      */
     public String metadataJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_metadata_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_metadata_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -631,7 +984,11 @@ abstract class GeneratedDocument {
      */
     public int setMetadata(String title, String author, String subject, String keywords) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_set_metadata(ptr(), title, author, subject, keywords));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_metadata(ptr(), title, author, subject, keywords));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -639,7 +996,11 @@ abstract class GeneratedDocument {
      */
     public int encryptWithPermissions(String userPw, String ownerPw, int permissions) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_encrypt_with_permissions(ptr(), userPw, ownerPw, permissions));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_encrypt_with_permissions(ptr(), userPw, ownerPw, permissions));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -647,7 +1008,11 @@ abstract class GeneratedDocument {
      */
     public int removeWatermarks() {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_watermarks(ptr()));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_watermarks(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -655,7 +1020,11 @@ abstract class GeneratedDocument {
      */
     public int addHeaderFooter(String header, String footer, double fontSize) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_header_footer(ptr(), header, footer, fontSize));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_header_footer(ptr(), header, footer, fontSize));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -663,15 +1032,26 @@ abstract class GeneratedDocument {
      */
     public int addBates(String prefix, long start, int digits) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_bates(ptr(), prefix, start, digits));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_bates(ptr(), prefix, start, digits));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
-     * Digital signatures (module: signatures). Write the signed bytes as-is: re-saving breaks them.
+     * Digital signatures (module: signatures). Keep the signed bytes as they are, or open them and save
+     * with nexpdf_save_bytes (an incremental update keeps the signatures valid); other saves break them.
+     * nexpdf_sign_pades signs invisibly with a new self-signed certificate, in a new field; for a
+     * visible signature or an existing field use nexpdf_sign_pkcs12 (p12 NULL = self-signed).
      */
     public byte[] signPades(String signer, String reason, String location) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_sign_pades(ptr(), signer, reason, location));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_sign_pades(ptr(), signer, reason, location));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -679,7 +1059,11 @@ abstract class GeneratedDocument {
      */
     public byte[] signPkcs12(byte[] p12, String password, String optionsJson) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_sign_pkcs12(ptr(), p12, p12.length, password, optionsJson));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_sign_pkcs12(ptr(), p12, p12.length, password, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -688,13 +1072,18 @@ abstract class GeneratedDocument {
      * 1. nexpdf_prepare_external_signature -&gt; PDF with an empty signature (options as for
      *    nexpdf_sign_pkcs12: name, reason, location, field, appearance).
      * 2. nexpdf_external_signature_data -&gt; bytes to sign (DER signed attributes; sign their
-     *    SHA-256 on devices that take a digest).
+     *    SHA-256 on devices that take a digest). With a "policy", use
+     *    nexpdf_external_signature_data_with_options and pass it (and "level") again.
      * 3. nexpdf_complete_external_signature -&gt; signed PDF. algorithm: 0 RSA PKCS#1 v1.5 SHA-256,
-     *    1 ECDSA SHA-256 (DER or raw r||s). options: {"tsa_url":"…","ltv":true}.
+     *    1 ECDSA SHA-256 (DER or raw r||s). options: {"tsa_url":"…","level":"B-T","ltv":true,"policy":"…"}.
      */
     public byte[] prepareExternalSignature(byte[] cert, String optionsJson) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_prepare_external_signature(ptr(), cert, cert.length, optionsJson));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_prepare_external_signature(ptr(), cert, cert.length, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -702,7 +1091,12 @@ abstract class GeneratedDocument {
      */
     public String compareJson(NexPdfDocument b, double dpi) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_compare_json(ptr(), b.ptr(), dpi));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_compare_json(ptr(), b.ptr(), dpi));
+        } finally {
+            Reference.reachabilityFence(this);
+            Reference.reachabilityFence(b);
+        }
     }
 
     /**
@@ -710,7 +1104,12 @@ abstract class GeneratedDocument {
      */
     public byte[] compareOverlayPng(NexPdfDocument b, long pageIndex, double dpi) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_compare_overlay_png(ptr(), b.ptr(), pageIndex, dpi));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_compare_overlay_png(ptr(), b.ptr(), pageIndex, dpi));
+        } finally {
+            Reference.reachabilityFence(this);
+            Reference.reachabilityFence(b);
+        }
     }
 
     /**
@@ -718,7 +1117,11 @@ abstract class GeneratedDocument {
      */
     public String optimize() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_optimize(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_optimize(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -726,7 +1129,11 @@ abstract class GeneratedDocument {
      */
     public String subsetFonts() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_subset_fonts(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_subset_fonts(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -734,7 +1141,11 @@ abstract class GeneratedDocument {
      */
     public long trimMemory() {
         Internal.clear();
-        return NativeLib.INSTANCE.nexpdf_trim_memory(ptr());
+        try {
+            return NativeLib.INSTANCE.nexpdf_trim_memory(ptr());
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -742,7 +1153,11 @@ abstract class GeneratedDocument {
      */
     public long memoryUsageBytes() {
         Internal.clear();
-        return NativeLib.INSTANCE.nexpdf_memory_usage_bytes(ptr());
+        try {
+            return NativeLib.INSTANCE.nexpdf_memory_usage_bytes(ptr());
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -750,7 +1165,11 @@ abstract class GeneratedDocument {
      */
     public String securityJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_security_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_security_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -758,7 +1177,11 @@ abstract class GeneratedDocument {
      */
     public int removePassword(String password) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_password(ptr(), password));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_password(ptr(), password));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -767,7 +1190,11 @@ abstract class GeneratedDocument {
      */
     public int addInkSignature(long pageIndex, String colorHex, double strokeWidth, String strokes) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_ink_signature(ptr(), pageIndex, colorHex, strokeWidth, strokes));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_ink_signature(ptr(), pageIndex, colorHex, strokeWidth, strokes));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -775,7 +1202,11 @@ abstract class GeneratedDocument {
      */
     public String attachmentsJson() {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_attachments_json(ptr()));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_attachments_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -783,7 +1214,11 @@ abstract class GeneratedDocument {
      */
     public byte[] attachmentData(String name) {
         Internal.clear();
-        return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_attachment_data(ptr(), name));
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_attachment_data(ptr(), name));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -791,7 +1226,11 @@ abstract class GeneratedDocument {
      */
     public int addAttachment(String name, byte[] data, String mime, String description) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_attachment(ptr(), name, data, data.length, mime, description));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_attachment(ptr(), name, data, data.length, mime, description));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -800,7 +1239,11 @@ abstract class GeneratedDocument {
      */
     public String pageContentJson(long page) {
         Internal.clear();
-        return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_content_json(ptr(), page));
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_content_json(ptr(), page));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -808,7 +1251,11 @@ abstract class GeneratedDocument {
      */
     public int editText(long page, String id, String changeJson) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_edit_text(ptr(), page, id, changeJson));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_edit_text(ptr(), page, id, changeJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -816,7 +1263,11 @@ abstract class GeneratedDocument {
      */
     public int addPageText(long page, String json) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_page_text(ptr(), page, json));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_page_text(ptr(), page, json));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -824,7 +1275,11 @@ abstract class GeneratedDocument {
      */
     public int deleteContent(long page, String id) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_delete_content(ptr(), page, id));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_delete_content(ptr(), page, id));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -832,7 +1287,11 @@ abstract class GeneratedDocument {
      */
     public int transformImage(long page, String id, double llx, double lly, double urx, double ury) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_transform_image(ptr(), page, id, llx, lly, urx, ury));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_transform_image(ptr(), page, id, llx, lly, urx, ury));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -840,7 +1299,11 @@ abstract class GeneratedDocument {
      */
     public int replaceImage(long page, String id, byte[] rgb, int width, int height) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_replace_image(ptr(), page, id, rgb, rgb.length, width, height));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_replace_image(ptr(), page, id, rgb, rgb.length, width, height));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -848,7 +1311,11 @@ abstract class GeneratedDocument {
      */
     public int removeAttachment(String name) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_attachment(ptr(), name));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_remove_attachment(ptr(), name));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 
     /**
@@ -856,6 +1323,549 @@ abstract class GeneratedDocument {
      */
     public int addFileAttachmentAnnot(long pageIndex, double x, double y, String name, byte[] data, String mime, String description) {
         Internal.clear();
-        return Internal.checked(NativeLib.INSTANCE.nexpdf_add_file_attachment_annot(ptr(), pageIndex, x, y, name, data, data.length, mime, description));
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_file_attachment_annot(ptr(), pageIndex, x, y, name, data, data.length, mime, description));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Fills a PDF template in place: AcroForm fields by name (dotted names follow the data),
+     *  placeholders in page text lines, then flattens with {"flatten":true}. Rows that no longer
+     *  fit break onto new pages; {"header_height":pt,"footer_height":pt} (default: no header, a
+     *  72 pt footer) mark the text rows and graphics at the top / bottom edge that repeat in place
+     *  on every page. Returns the number of fields and text lines filled, or -1.
+     */
+    public int templateFillPdf(String dataJson, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_template_fill_pdf(ptr(), dataJson, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Adds a document time-stamp from a TSA. options: {"tsa_url":"http://…" (required),
+     *  "hash":"SHA-256"|"SHA-384"|"SHA-512","field":"Timestamp1","reserved":16384,"ltv":true}.
+     *  With "ltv" the certificates / OCSP / CRLs of every earlier signature and time-stamp go
+     *  into /DSS first: B-LTA after a B-T signature, or archive renewal of a B-LTA file.
+     */
+    public byte[] addDocumentTimestamp(String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_add_document_timestamp(ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Document time-stamp from your own TSA or HSM, in steps that need no state in between:
+     * 1. nexpdf_prepare_document_timestamp -&gt; PDF with an empty time-stamp (options as above,
+     *    without tsa_url).
+     * 2. nexpdf_document_timestamp_request -&gt; DER TimeStampReq (hash NULL = SHA-256), to POST as
+     *    application/timestamp-query.
+     * 3. nexpdf_complete_document_timestamp -&gt; time-stamped PDF; token is the DER TimeStampResp or
+     *    TimeStampToken, which must verify and match the document.
+     */
+    public byte[] prepareDocumentTimestamp(String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_prepare_document_timestamp(ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Reply by author to an annotation (or to another reply). Returns the reply's object number
+     *  (generation 0), or 0.
+     */
+    public int replyToAnnotation(long pageIndex, int num, short generation, String author, String text) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_reply_to_annotation(ptr(), pageIndex, num, generation, author, text));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * The thread under an annotation, oldest first, replies to replies included:
+     *  [{"num","gen","in_reply_to":{"num","gen"},"author","date" (ISO 8601),"text","state","state_model"}].
+     *  state / state_model are null for plain replies. NULL on failure.
+     */
+    public String annotationRepliesJson(long pageIndex, int num, short generation) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_annotation_replies_json(ptr(), pageIndex, num, generation));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Sets a reviewer's state: "Accepted", "Rejected", "Cancelled", "Completed", "None" (Review)
+     *  or "Marked", "Unmarked" (Marked), as a hidden state reply. Returns its object number, or 0.
+     */
+    public int setAnnotationState(long pageIndex, int num, short generation, String author, String state) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_annotation_state(ptr(), pageIndex, num, generation, author, state));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Tables of page_index (or of every page when page_index &lt; 0): ruled tables from the page's
+     *  lines and rectangles (merged cells as row_span / col_span; missing column lines inferred from
+     *  the text) and unruled tables from column-aligned words. Returns {"tables":[{"page","bbox",
+     *  "kind":"ruled"|"unruled","n_rows","n_cols","header_rows","rotation","pages","row_pages",
+     *  "rows":[[{"text","bbox","row","col","row_span","col_span"}]],"csv","markdown"}]}. Rotated
+     *  tables report their text direction in "rotation" (degrees); over every page, a table that
+     *  continues on the next page is merged ("pages", and "row_pages" per row). options_json may be
+     *  NULL: {"ruled":true,"unruled":true,"min_unruled_lines":2,"merge_pages":true}.
+     */
+    public String extractTablesJson(int pageIndex, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_extract_tables_json(ptr(), pageIndex, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Label / value pairs from the layout ("Invoice no.: 123", a label above its value, labelled
+     *  cells) and typed entities (date, amount with currency, iban, email, phone, vat) with
+     *  normalised values. Returns {"pairs":[{"key","name","value","type","normalized","currency"?,
+     *  "page","key_bbox","value_bbox","source"}],"entities":[{"type","text","normalized",
+     *  "currency"?,"page","bbox"}]}. options_json may be NULL: {"pages":[0],"date_order":"dmy"|"mdy"}.
+     */
+    public String extractKeyValuesJson(String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_extract_key_values_json(ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * A prompt for extracting schema_json (JSON Schema, or shorthand like {"total":"number",
+     *  "date":"date","items":[{"description":"string"}]}) with the language model of your choice:
+     *  page text in reading order, tables as Markdown and detected key-values. Returns {"system",
+     *  "prompt","response_schema","pages","truncated","chars"}; send system + prompt to the model.
+     *  options_json may be NULL: {"max_chars":60000,"pages":[...],"tables":true,"key_values":true,
+     *  "instructions":"..."}. The engine makes no network calls.
+     */
+    public String extractionPromptJson(String schemaJson, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_extraction_prompt_json(ptr(), schemaJson, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Validates and coerces a model's answer (JSON, fenced JSON or JSON in prose) against
+     *  schema_json: types, required fields, enums, number and date normalisation. With doc (may be
+     *  NULL) each value is grounded on the pages. Returns {"valid","value","errors":[{"path",
+     *  "message"}],"warnings":[...],"fields":[{"path","value","found","page"?,"bbox"?,
+     *  "match":"exact"|"normalized"}]}.
+     */
+    public String extractionValidateJson(String schemaJson, String answerJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_extraction_validate_json(ptr(), schemaJson, answerJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Classifies the document into one of labels_json (["invoice","contract"] or
+     *  [{"label","keywords":[...],"description"}]; known labels have built-in keywords). Returns
+     *  {"label"|null,"scores":[{"label","score","confidence","matched"}],"system","prompt",
+     *  "response_schema"}, the prompt being for LLM classification.
+     */
+    public String classifyDocumentJson(String labelsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_classify_document_json(ptr(), labelsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * {"has_xfa","dynamic","field_count","acroform_field_count","data_value_count","packets":[…]}
+     */
+    public String xfaInfoJson() {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_xfa_info_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * format "xml" (default when NULL: the data document, &lt;form1&gt;…&lt;/form1&gt;) or "json" (flat
+     *  {"path":"value"}). NULL when the document has no XFA.
+     */
+    public String xfaExportData(String format) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_xfa_export_data(ptr(), format));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * XML replaces the data; JSON (flat paths or nested objects) sets the given values, creating
+     *  repeated groups. Static forms get their AcroForm fields updated too. Values imported, or -1.
+     */
+    public int xfaImportData(String data, String format) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_xfa_import_data(ptr(), data, format));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Converts to a plain AcroForm PDF and removes XFA; dynamic forms are laid out from the
+     *  template into new pages. Number of AcroForm fields, or -1.
+     */
+    public int xfaToAcroform() {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_xfa_to_acroform(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Converts and flattens: a plain PDF with the values drawn. Flattened widgets, or -1.
+     */
+    public int xfaFlatten() {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_xfa_flatten(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Removes XFA, keeping the AcroForm fields and pages: 1 removed, 0 no XFA, -1 error.
+     */
+    public int xfaRemove() {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_xfa_remove(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Converts to AcroForm with options_json {"scripts":true,"flatten":false} (NULL: defaults).
+     *  Returns {"flattened","fields","pages","warnings":[…],"validation_errors":[{"som","test",
+     *  "severity","message"}]}, NULL on error.
+     */
+    public String xfaToAcroformJson(String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_xfa_to_acroform_json(ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Runs initialize/calculate/validate and stores calculated values in the data. Returns
+     *  {"data_changed","warnings":[…],"validation_errors":[…]}, NULL on error.
+     */
+    public String xfaRunScriptsJson() {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_xfa_run_scripts_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Word-level text comparison of a (old) and b (new) (module: viewer). options_json may be NULL:
+     *  {"ignore_case":false,"ignore_punctuation":false,"detect_moves":true,"min_move_words":3,
+     *   "align":"document"|"index","page_map":[[old_page,new_page],…]}. Returns
+     *  {"pages_old","pages_new","summary":{"words_old","words_new","words_equal","inserted","deleted",
+     *   "replaced","moved","words_inserted","words_deleted","words_moved","similarity","truncated"},
+     *   "changes":[{"type":"inserted"|"deleted"|"replaced"|"moved","old_text","new_text","old_page",
+     *   "new_page","old_rects":[{"page","rect":[llx,lly,urx,ury]}],"new_rects":[…]}]}.
+     */
+    public String compareTextJson(NexPdfDocument b, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_compare_text_json(ptr(), b.ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+            Reference.reachabilityFence(b);
+        }
+    }
+
+    /**
+     * The comparison as a new PDF with highlight annotations (module: viewer): deleted words red on
+     *  the old pages, inserted green on the new pages, moved blue. Options: those above plus
+     *  "output":"both" (old pages then new pages, default)|"old"|"new"|"side_by_side" (one wide page
+     *  per page pair, marks burnt in), "author", "deleted_color"/"inserted_color"/"moved_color"
+     *  ("#RRGGBB"). Open the result with nexpdf_open_bytes.
+     */
+    public byte[] compareAnnotate(NexPdfDocument b, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeBytes(NativeLib.INSTANCE.nexpdf_compare_annotate(ptr(), b.ptr(), optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+            Reference.reachabilityFence(b);
+        }
+    }
+
+    /**
+     * Renders page_index (every page when &lt; 0) and reads its barcodes (module: conversion).
+     *  options_json may be NULL: {"formats":["qr_code","data_matrix","aztec","pdf_417","code_128",
+     *  "code_39","code_93","ean_13","ean_8","upc_a","upc_e","itf","codabar",…],"dpi":200,
+     *  "try_harder":true,"pure_barcode":false,"multiple":true,"tile_scan":true}. Returns
+     *  [{"format","text","bytes_base64","page","rect":[llx,lly,urx,ury],"points":[[x,y],…]}] in PDF
+     *  points; bytes_base64 is the raw payload of 2D codes, null for linear codes.
+     */
+    public String readBarcodesJson(int pageIndex, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_read_barcodes_json(ptr(), pageIndex, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Draws text as a vector barcode (white background, quiet zone) into the rectangle in PDF points
+     *  (module: editor). format: "qr_code", "data_matrix", "aztec", "pdf_417", "code_128",
+     *  "code_39", "code_93", "ean_13" (12 digits + computed check digit, or 13), "ean_8", "upc_a",
+     *  "upc_e", "itf", "codabar", "telepen". EAN / UPC get their digits printed under the bars.
+     */
+    public int addBarcode(long pageIndex, double llx, double lly, double urx, double ury, String format, String text) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_barcode(ptr(), pageIndex, llx, lly, urx, ury, format, text));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Changes (from any client) with a Lamport clock above since_version:
+     *  {"format":"nexpdf-sync/1","client","clock","changes":[{"id","type","version":{"lamport","client"},"deleted","hash","data"}]}.
+     */
+    public String syncExportJson(long sinceVersion) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_sync_export_json(ptr(), sinceVersion));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Only the changes made under this document's client id above since_version (what a client
+     *  pushes); pass the returned "clock" as since_version next time.
+     */
+    public String syncExportLocalJson(long sinceVersion) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_sync_export_local_json(ptr(), sinceVersion));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Applies remote changes, last writer wins per record (higher Lamport clock, then higher
+     *  client id). Returns {"ok","clock","applied":[ids],"ignored":[ids],"conflicts":[{"id","winner","local","remote"}],"errors":[{"id","error"}]}.
+     */
+    public String syncApplyJson(String changesJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_sync_apply_json(ptr(), changesJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Every record with its version, base records and tombstones included.
+     */
+    public String syncSnapshotJson() {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_sync_snapshot_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Client id ([A-Za-z0-9-_.:&#64;], 1-64) this copy versions its changes under. Returns 1 on success.
+     */
+    public int syncSetClientId(String clientId) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_sync_set_client_id(ptr(), clientId));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Rule-based PDF/A validation (ISO 19005-1 to -4). level: "1a" "1b" "2a" "2b" "2u" "3a" "3b"
+     *  "3u" "4" "4e" "4f" (also "PDF/A-2b"); NULL or "" uses the level the document declares, else 2b.
+     *  Returns {"compliant":bool,"level":"PDF/A-2b","failures":[{"clause":"6.2.11.4.1","message",
+     *  "page":1|null,"object":"12 0 R"|null}]}, NULL on failure. Free with nexpdf_free_string.
+     */
+    public String validatePdfaJson(String level) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_validate_pdfa_json(ptr(), level));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * PDF/UA validation (ISO 14289): the part the document declares (2 selects PDF/UA-2), else
+     *  PDF/UA-1. Same JSON as nexpdf_validate_pdfa_json with "level" "PDF/UA-1" or "PDF/UA-2".
+     */
+    public String validatePdfuaJson() {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_validate_pdfua_json(ptr()));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Converts to a PDF/A level (as above; NULL or "" is 2b). Level A tags the document first.
+     *  1 when the result validates against the level; 0 otherwise, and nexpdf_last_error() lists
+     *  the clauses still failed (the fixes that could be made are kept).
+     */
+    public int convertPdfaLevel(String level) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_convert_pdfa_level(ptr(), level));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * The words of page_index with exact boxes from the fonts' glyph widths and the text state:
+     *  {"page","words":[{"text","bbox":[llx,lly,urx,ury],"quad":[x0,y0,x1,y1,x2,y2,x3,y3],"font",
+     *  "size","angle","line"}]}; quad runs baseline start, baseline end, top end, top start, so it
+     *  follows rotated text. options_json may be NULL; {"glyphs":true} adds "glyphs":[{"text",
+     *  "bbox","quad","code"}]. NULL on failure. Free with nexpdf_free_string.
+     */
+    public String pageWordsJson(long pageIndex, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_page_words_json(ptr(), pageIndex, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Draws text as a vector barcode like nexpdf_add_barcode (module: editor), with options_json
+     *  (may be NULL): {"human_readable":"auto"|"always"|"never","quiet_zone":10,"background":true,
+     *  "color":"#000000"}. "auto" prints the digits under EAN-13, EAN-8, UPC-A and UPC-E in the
+     *  standard layout; "always" also prints the text under other linear codes. Returns 1 on success.
+     */
+    public int addBarcodeEx(long pageIndex, double llx, double lly, double urx, double ury, String format, String text, String optionsJson) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_add_barcode_ex(ptr(), pageIndex, llx, lly, urx, ury, format, text, optionsJson));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Converts to a PDF/A level ("1a" ... "4f"; NULL or "" is 2b) and returns the report:
+     *  {"level","compliant","fixed":[...],"substitutions":[{"original","substitute","exact",
+     *  "widths_adjusted"}],"remaining":[{"clause","message","page","object"}]}. flatten_dpi: the
+     *  resolution PDF/A-1 transparency is flattened at (&lt;= 0 selects 300); substitute_fonts 0
+     *  leaves non-embedded non-standard fonts alone. NULL on failure. Free with nexpdf_free_string.
+     */
+    public String convertPdfaJson(String level, double flattenDpi, int substituteFonts) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_convert_pdfa_json(ptr(), level, flattenDpi, substituteFonts));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Converts to PDF/UA-1 or PDF/UA-2 (part 1 or 2): tags an untagged document, embeds fonts and,
+     *  for part 2, uses the PDF 2.0 structure namespace, structure destinations and the annotation
+     *  rules. lang (NULL or "" is "en-US") applies when the document has no language. Returns
+     *  {"profile","compliant","fixed":[...],"warnings":[...],"substitutions":[...],"remaining":[...]},
+     *  NULL on failure. Free with nexpdf_free_string.
+     */
+    public String convertPdfuaJson(int part, String lang) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_convert_pdfua_json(ptr(), part, lang));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Validates against PDF/UA-1 or PDF/UA-2 (part 1 or 2) whatever the document declares. Same
+     *  JSON as nexpdf_validate_pdfua_json. NULL on failure. Free with nexpdf_free_string.
+     */
+    public String validatePdfuaPartJson(int part) {
+        Internal.clear();
+        try {
+            return Internal.takeString(NativeLib.INSTANCE.nexpdf_validate_pdfua_part_json(ptr(), part));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
+    }
+
+    /**
+     * Shows a picture (a drawn, typed or scanned signature) in the signature field `name`, without
+     *  signing it digitally: rgba holds width x height RGBA pixels (transparent pixels stay
+     *  transparent), scaled to fit every widget of the field and centred. A later digital signature
+     *  into the field replaces it. nexpdf_form_fields_json reports it as "has_appearance". Returns
+     *  1, 0 on error (module: forms).
+     */
+    public int setSignatureAppearance(String name, byte[] rgba, int width, int height) {
+        Internal.clear();
+        try {
+            return Internal.checked(NativeLib.INSTANCE.nexpdf_set_signature_appearance(ptr(), name, rgba, rgba.length, width, height));
+        } finally {
+            Reference.reachabilityFence(this);
+        }
     }
 }

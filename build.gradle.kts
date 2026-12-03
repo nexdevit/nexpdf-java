@@ -3,8 +3,8 @@ plugins {
     `maven-publish`
 }
 
-group = "com.nexdevit"
-version = "1.0.1"
+group = "dev.nexpdf"
+version = "1.1.1"
 
 java {
     withSourcesJar()
@@ -40,5 +40,23 @@ tasks.test {
 tasks.javadoc { (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet") }
 
 publishing {
-    publications { create<MavenPublication>("maven") { from(components["java"]) } }
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+            pom {
+                name.set("NexPDF for Java")
+                description.set("NexPDF for Java: render, edit, convert, sign and validate PDF documents with the native NexPDF engine (JNA bindings).")
+                url.set("https://nexpdf.dev")
+                licenses {
+                    license {
+                        name.set("NexPDF License")
+                        url.set("https://nexpdf.dev/legal/license")
+                        distribution.set("repo")
+                    }
+                }
+                developers { developer { organization.set("Nexdevit"); organizationUrl.set("https://nexpdf.dev") } }
+                scm { url.set("https://github.com/nexdevit/nexpdf-java") }
+            }
+        }
+    }
 }

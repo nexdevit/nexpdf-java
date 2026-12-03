@@ -56,9 +56,12 @@ public final class NexPdfDocument extends GeneratedDocument implements AutoClose
         return Internal.adopt(NativeLib.INSTANCE.nexpdf_open_bytes(data, data.length));
     }
 
-    /** Opens an encrypted PDF with its user or owner password. */
+    /**
+     * Opens an encrypted PDF with its user or owner password ({@code null} = none). Office files,
+     * books and comics are converted as by {@link #openBytes(byte[])}; they carry no PDF password.
+     */
     public static NexPdfDocument openBytes(byte[] data, String password) {
-        return password == null ? openBytes(data) : openBytesWithPassword(data, password);
+        return password == null || ZipKind.isZip(data) ? openBytes(data) : openBytesWithPassword(data, password);
     }
 
     public static NexPdfDocument open(Path path) throws IOException {
